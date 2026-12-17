@@ -128,8 +128,19 @@ def command(exe, model, prefs, port, token):
             "--no-webui", "--reasoning", "off", "--jinja", "-t", threads, "-tb", threads]
 
 
+LANGUAGE_GUIDANCE = (
+    "日本語で回答\n"
+    "ユーザーの入力した言葉に誤変換があると思われる場合は伝えたいと思われる言葉を推測すること。\n"
+    "これは通常の回答と依頼文の解釈に適用する。以下の出力形式と言語指定を優先し、"
+    "Captionは英語、歌詞は指定言語で出力する。原文、残すフレーズ、タグ、JSONキーは勝手に修正しない。\n"
+)
+
+
 def configure(payload, prefs, action, attempt):
     stage = "repair" if action == "caption" and attempt else action
     seed = secrets.randbits(31) if prefs["seed"] == -1 else (prefs["seed"] + attempt) % 2**31
     payload.update(prefs[stage], seed=seed)
+    system = payload["messages"][0]
+    if not system["content"].startswith(LANGUAGE_GUIDANCE):
+        system["content"] = LANGUAGE_GUIDANCE + system["content"]
     return dict(stage=stage, seed=seed, system=payload["messages"][0]["content"], **prefs[stage])
