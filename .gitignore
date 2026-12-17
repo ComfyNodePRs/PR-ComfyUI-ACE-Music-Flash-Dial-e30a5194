@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.log
+.DS_Store
+Thumbs.db
+/mockup.html
+/integrated.png
+/settings.png
+/split.png
+/SPEC.ja.md
+/docs/flash-dial.png
+/tests/
