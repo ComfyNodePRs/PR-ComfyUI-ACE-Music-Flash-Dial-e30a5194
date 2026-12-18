@@ -1,0 +1,118 @@
+{
+  "id": "560f4a32-6a0f-460b-a614-f673578e9539",
+  "revision": 0,
+  "last_node_id": 2,
+  "last_link_id": 1,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Ukr8AceMusicFlashDial",
+      "pos": [
+        300,
+        100
+      ],
+      "size": [
+        640,
+        700
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "Ukr8AceMusicFlashDial"
+      },
+      "inputs": [
+        {
+          "name": "caption",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "lyrics",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "widgets_values": [
+        "{\"version\":1,\"model\":\"ace_music_v1_flash_int8_convrot.safetensors\",\"style\":\"heavy.rap_metal_growl\",\"base\":\"Early 2000s electronic rap metal. A minor-key piano loop, glitchy drum breaks and palm-muted drop-tuned guitar chugs give way to wide distorted power chords and crashing live drums in the chorus.\",\"vocal\":\"Start with tight rapid spoken rap. One short guttural death growl on the pickup into the chorus, then immediately switch to soaring clean melodic singing with long sustained notes throughout the chorus.\",\"caption\":\"Early 2000s electronic rap metal. A minor-key piano loop, glitchy drum breaks and palm-muted drop-tuned guitar chugs give way to wide distorted power chords and crashing live drums in the chorus. A solo female vocalist performs in Japanese. Start with tight rapid spoken rap. One short guttural death growl on the pickup into the chorus, then immediately switch to soaring clean melodic singing with long sustained notes throughout the chorus.\",\"lyrics\":\"[Rap]\\n最短距離なら　そこの信号\\n右折で一分　君んちの前\\nなのに左へ　自然な誘導\\nうまい言い訳　考えとけ\\n工事中　いや　とうに開通\\n迷子です　いや　地元も地元\\n結局いつもの　川沿いコース\\n\\n[Pre-Chorus]\\n君が笑って　歩幅を落とす\\n\\n[Chorus]\\n遠回りしよう　遠回りしよう\\n近道ならもう　知ってるよ\\n遠回りしよう　もう少しだけ\\n君も左に　曲がったね\",\"voice\":\"Japanese\",\"duration\":45,\"bpm\":112,\"meter\":\"4/4\",\"key\":\"Auto\",\"seed\":\"367120\",\"random\":\"fixed\",\"locked\":true,\"holdBpm\":false,\"holdMeter\":false,\"inst\":false,\"params\":{\"mode\":\"Guided\",\"priority\":\"text\",\"abc\":false,\"loop\":2,\"limit\":8192,\"steps\":15,\"cfg\":1,\"sampler\":\"ab3\",\"scheduler\":\"simple\",\"denoise\":1,\"Plan\":[1,30,0.9,1,0],\"ABC\":[0.7,30,0.9,1.005,100],\"Music\":[1,100,0.95,1.2,50],\"abcAuto\":false},\"history\":true,\"lyricsSource\":\"local\",\"singer\":{\"role\":\"1\"},\"delivery\":\"song\",\"genreVocal\":\"Start with tight rapid spoken rap. One short guttural death growl on the pickup into the chorus, then immediately switch to soaring clean melodic singing with long sustained notes throughout the chorus.\",\"plan\":\"bpm: 112\\ncaption: Early 2000s electronic rap metal. A minor-key piano loop, glitchy drum breaks and palm-muted drop-tuned guitar chugs give way to wide distorted power chords and crashing live drums in the chorus. A solo female vocalist performs in Japanese. Start with tight rapid spoken rap. One short guttural death growl on the pickup into the chorus, then immediately switch to soaring clean melodic singing with long sustained notes throughout the chorus.\\nduration: 45\\nkeyscale: C# minor\\ntimesignature: 4\",\"planFixed\":true,\"followCaption\":false,\"abcFixed\":false,\"abc\":\"\",\"locale\":\"ja\",\"fromPreset\":false,\"structure\":{\"muted\":false,\"bpm\":112,\"meter\":\"4/4\",\"limit\":45,\"profile\":\"rap\",\"instrumental\":false,\"fit\":true,\"sel\":2,\"parts\":[{\"kind\":\"Rap\",\"text\":\"最短距離なら　そこの信号\\n右折で一分　君んちの前\\nなのに左へ　自然な誘導\\nうまい言い訳　考えとけ\\n工事中　いや　とうに開通\\n迷子です　いや　地元も地元\\n結局いつもの　川沿いコース\",\"bars\":12,\"lock\":false,\"tag\":\"\",\"playing\":{\"vocal\":{\"register\":\"Chest Voice\"},\"guitar\":{\"tone\":\"Distortion\",\"techniques\":[\"Palm Muting\"]}}},{\"kind\":\"Pre-Chorus\",\"text\":\"君が笑って　歩幅を落とす\",\"bars\":1,\"lock\":true,\"tag\":\"\",\"playing\":{\"vocal\":{\"extreme\":\"Death Growl\"}}},{\"kind\":\"Chorus\",\"text\":\"遠回りしよう　遠回りしよう\\n近道ならもう　知ってるよ\\n遠回りしよう　もう少しだけ\\n君も左に　曲がったね\",\"bars\":8,\"lock\":false,\"tag\":\"\",\"playing\":{\"vocal\":{\"register\":\"Belting\",\"style\":\"Powerful Vocals\",\"extreme\":\"none\"},\"guitar\":{\"tone\":\"Distortion\",\"techniques\":[\"Power Chords\"]}}}],\"playTags\":true,\"original\":\"[Rap Verse]\\n最短距離なら　そこの信号\\n右折で一分　君んちの前\\nなのに左へ　自然な誘導\\nうまい言い訳　考えとけ\\n工事中　いや　とうに開通\\n迷子です　いや　地元も地元\\n結局いつもの　川沿いコース\\n君が笑って　歩幅を落とす\\n\\n[Chorus]\\n遠回りしよう　遠回りしよう\\n近道ならもう　知ってるよ\\n遠回りしよう　もう少しだけ\\n君も左に　曲がったね\",\"output\":\"[Rap]\\n最短距離なら　そこの信号\\n右折で一分　君んちの前\\nなのに左へ　自然な誘導\\nうまい言い訳　考えとけ\\n工事中　いや　とうに開通\\n迷子です　いや　地元も地元\\n結局いつもの　川沿いコース\\n\\n[Pre-Chorus]\\n君が笑って　歩幅を落とす\\n\\n[Chorus]\\n遠回りしよう　遠回りしよう\\n近道ならもう　知ってるよ\\n遠回りしよう　もう少しだけ\\n君も左に　曲がったね\",\"style\":\"heavy.rap_metal_growl\",\"link\":\"both\",\"includeHeld\":true,\"performanceCues\":[{\"vocal\":\"Vocals: Chest Voice\",\"guitar\":\"Distorted Guitar using Palm Muting\"},{\"vocal\":\"Vocals: Death Growl\",\"guitar\":\"\"},{\"vocal\":\"Vocals: Belting, Powerful Vocals\",\"guitar\":\"Distorted Guitar using Power Chords\"}]}}"
+      ],
+      "widgets_values_named": {
+        "config": "{\"version\":1,\"model\":\"ace_music_v1_flash_int8_convrot.safetensors\",\"style\":\"electronic.kawaii_future_bass\",\"base\":\"Playful kawaii future bass with a toy bell hook, skipping plucks and bouncy sub bass. Wide synth chords swell between kicks at the drop.\",\"vocal\":\"A high cheerful lead trades short calls with a group.\",\"caption\":\"Playful kawaii future bass with a toy bell hook, skipping plucks and bouncy sub bass. Wide synth chords swell between kicks at the drop. Instrumental.\",\"lyrics\":\"\",\"voice\":\"Auto\",\"duration\":120,\"bpm\":144,\"meter\":\"4/4\",\"key\":\"Auto\",\"seed\":\"5746498895561165\",\"random\":\"randomize\",\"locked\":false,\"holdBpm\":false,\"holdMeter\":false,\"inst\":false,\"params\":{\"mode\":\"Guided\",\"priority\":\"text\",\"abc\":true,\"loop\":2,\"limit\":8192,\"steps\":15,\"cfg\":1,\"sampler\":\"ab3\",\"scheduler\":\"simple\",\"denoise\":1,\"Plan\":[1,30,0.9,1,0],\"ABC\":[0.7,30,0.9,1.005,100],\"Music\":[1,100,0.95,1.2,50]}}"
+      }
+    },
+    {
+      "id": 2,
+      "type": "SaveAudioAdvanced",
+      "pos": [
+        1020,
+        180
+      ],
+      "size": [
+        270,
+        136
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {},
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "audio/ace_music_flash",
+        "mp3",
+        "V0"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "audio/ace_music_flash",
+        "format": "mp3",
+        "format.quality": "V0"
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "AUDIO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.9,
+      "offset": [
+        -145,
+        0
+      ]
+    },
+    "frontendVersion": "1.61.17"
+  },
+  "version": 0.4
+}

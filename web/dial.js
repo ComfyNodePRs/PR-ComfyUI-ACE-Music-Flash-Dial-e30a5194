@@ -264,7 +264,7 @@ function install(node, spec) {
     const showVocal=vocalUI({$,T,opts,named,element,openDialog,P,D,current:()=>c,previewLyrics:async singer=>{
         const wire=usesExternal()?wireInfo("lyrics"):null
         if(wire&&wire.text===undefined)return T("外部歌詞は実行時に確定します","External lyrics resolve at run time")
-        const config={...c,singer,vocal:describeVoice(singer,c.genreVocal??c.vocal)}
+        const config={...c,singer,vocal:describeVoice(singer,c.genreVocal??c.vocal,c.style)}
         delete config.replay
         const response=await api.fetchApi("/ace-flash-dial/inputs",{method:"POST",headers:{"Content-Type":"application/json"},
             body:JSON.stringify({config,lyrics:wire?.text})})
@@ -278,7 +278,7 @@ function install(node, spec) {
         undo={fullState:structuredClone(c)}
         c.genreVocal??=c.vocal
         c.singer=d
-        c.vocal=describeVoice(d,c.genreVocal)
+        c.vocal=describeVoice(d,c.genreVocal,c.style)
         commit()
         return true
     }})
@@ -487,7 +487,7 @@ function install(node, spec) {
         c.delivery=p.delivery||"song"
         c.base=p.base||p.caption
         c.genreVocal=p.vocal||""
-        c.vocal=c.delivery==="song"?describeVoice(c.singer,c.genreVocal):c.genreVocal
+        c.vocal=c.delivery==="song"?describeVoice(c.singer,c.genreVocal,c.style):c.genreVocal
         if(!c.holdBpm)c.bpm=p.bpm
         if(!c.holdMeter)c.meter=p.meter
         setVal("bpm",c.bpm)

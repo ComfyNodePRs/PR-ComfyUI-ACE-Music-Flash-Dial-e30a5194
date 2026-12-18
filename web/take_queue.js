@@ -84,7 +84,7 @@ export async function runBatch({api,app,post,sleep=wait,dial,current,T,randomSee
             if(mode==="lora")c.lora={...c.lora,enabled:value!==0,strength:value}
             if(mode==="voice"){
                 c.singer={...c.singer,style:value}
-                c.vocal=describeVoice(c.singer,c.genreVocal??c.vocal)
+                c.vocal=describeVoice(c.singer,c.genreVocal??c.vocal,c.style)
                 c.caption=[c.base,c.vocal,c.voice==="Auto"?"":c.voice+" vocals."].filter(Boolean).join(" ")
             }
             if(mode==="arrange"){

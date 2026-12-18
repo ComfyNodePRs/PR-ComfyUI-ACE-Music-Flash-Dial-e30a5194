@@ -1,4 +1,6 @@
 """CPU stereo finishing and content-addressed A/B sources for ACE Music Finish."""
+from concurrent.futures import ThreadPoolExecutor
+import copy
 import hashlib
 import json
 import math
@@ -81,14 +83,26 @@ def settings(config):
 
 
 def measure(x, rate, meter, signal):
-    # Use overlapping windows to bound memory on long tracks.
-    peak = float(np.abs(x).max())
-    for start in range(0, len(x), rate * 4):
-        end = min(start + rate * 4, len(x))
-        left = max(0, start - 32)
-        hi = signal.resample_poly(x[left:end+32], 4, 1, axis=0)
-        peak = max(peak, float(np.max(np.abs(hi[(start-left)*4:(end-left)*4]))))
-    loud = meter.integrated_loudness(x) if len(x) >= rate * .4 else None
+    # Independent reads of the same waveform. Keep a single oversampled window in memory.
+    def true_peak():
+        peak = max(float(x.max()), -float(x.min()))
+        for start in range(0, len(x), rate * 4):
+            end = min(start + rate * 4, len(x))
+            left = max(0, start - 32)
+            hi = signal.resample_poly(x[left:end+32], 4, 1, axis=0)
+            window = hi[(start-left)*4:(end-left)*4]
+            peak = max(peak, float(window.max()), -float(window.min()))
+            del hi, window
+        return peak
+
+    if len(x) >= rate * 4:
+        with ThreadPoolExecutor(max_workers=1) as worker:
+            task = worker.submit(true_peak)
+            loud = meter.integrated_loudness(x)
+            peak = task.result()
+    else:
+        peak = true_peak()
+        loud = meter.integrated_loudness(x) if len(x) >= rate * .4 else None
     return {"lufs": float(loud) if loud is not None and math.isfinite(loud) else None,
             "peak": 20 * math.log10(peak) if peak else None}
 
@@ -398,7 +412,7 @@ def soften(x, rate, amount):
     return y
 
 
-def process(samples, rate, profile, mode, amount):
+def process(samples, rate, profile, mode, amount, *, measured=None):
     try:
         import pyloudnorm
         from scipy import signal
@@ -408,7 +422,7 @@ def process(samples, rate, profile, mode, amount):
     if x.ndim != 2 or x.shape[1] not in (1, 2) or not len(x) or rate < 8000 or not np.isfinite(x).all():
         raise ValueError("ACE Music Finish: expected finite, nonempty mono/stereo audio at 8 kHz or above.")
     meter = pyloudnorm.Meter(rate)
-    before = measure(x, rate, meter, signal)
+    before = measured if measured is not None else measure(x, rate, meter, signal)
     if not amount or before["peak"] is None:
         return x, before, before.copy()
     *gains, target, dynamics = PROFILES[profile]
@@ -439,13 +453,16 @@ def temp_root():
 
 def file_id(x, rate):
     digest = hashlib.sha256(f"{rate}/{x.shape}".encode())
-    digest.update(memoryview(x).cast("B"))
+    digest.update(memoryview(x.reshape(-1)).cast("B"))
     return digest.hexdigest() + ".wav"
 
 
 def keep(x, rate):
+    return _store(x, rate, file_id(x, rate))
+
+
+def _store(x, rate, name):
     from scipy.io import wavfile
-    name = file_id(x, rate)
     root = temp_root()
     root.mkdir(parents=True, exist_ok=True)
     path = root / name
@@ -474,6 +491,11 @@ def recall(name):
     return rate, x
 
 
+# One immutable-by-convention snapshot, keyed by the verified WAV digest and targets.
+# Store only small CPU reports, never waveforms, spectral arrays or GPU tensors.
+_last_analysis = None
+
+
 class MusicFinish(io.ComfyNode):
     @classmethod
     def define_schema(cls):
@@ -488,6 +510,7 @@ class MusicFinish(io.ComfyNode):
 
     @classmethod
     def execute(cls, config, audio=None):
+        global _last_analysis
         choice, mode, strength, enabled, replay = settings(config)
         if audio is not None:
             if replay is not None:
@@ -511,22 +534,32 @@ class MusicFinish(io.ComfyNode):
         if not isinstance(style, str) or not isinstance(seed, str):
             raise ValueError("Invalid take metadata")
         profile = profile_for(style) if choice == "Auto" else choice
+        name = file_id(x, rate) if replay is None else replay["file"]
+        key = (name, target, meter_target)
+        cached = _last_analysis
+        hit = cached is not None and cached[0] == key
+        measured = cached[1] if hit else None
         if enabled:
-            y, before, after = process(x, rate, profile, mode, strength)
+            y, before, after = process(x, rate, profile, mode, strength, measured=measured)
+            measured = before
         else:
             y = x
             before = after = {"lufs": None, "peak": None}
-        # EQ, dynamics and gain preserve timing. Use one A/B measurement.
-        pulses, onset, bands = rhythm_features(x, rate)
-        features = meter_features(bands) if pulses else None
-        tempo = tempo_report(pulses[0][0] if pulses else None, target)
-        meter = meter_report(pulses, features, tempo, meter_target)
-        original = keep(x, rate)
+        if hit:
+            tempo, meter, rhythm = cached[2]
+        else:
+            pulses, onset, bands = rhythm_features(x, rate)
+            features = meter_features(bands) if pulses else None
+            tempo = tempo_report(pulses[0][0] if pulses else None, target)
+            meter = meter_report(pulses, features, tempo, meter_target)
+            rhythm = rhythm_check(tempo, meter, pulses, onset)
+        _last_analysis = (key, measured, (tempo, meter, rhythm))
+        original = _store(x, rate, name)
         finished = keep(y, rate) if enabled and strength else original
-        info = dict(rhythm=rhythm_check(tempo, meter, pulses, onset), meter=meter, tempo=tempo, original=original, finished=finished, enabled=enabled, profile=profile, choice=choice, strength=strength,
+        info = dict(rhythm=rhythm, meter=meter, tempo=tempo, original=original, finished=finished, enabled=enabled, profile=profile, choice=choice, strength=strength,
                     mode=mode, style=style, seed=seed, before=before, after=after, rerun=replay is not None)
         if not enabled and audio is not None:
             result = audio
         else:
             result = {"waveform": torch.from_numpy(y.T.copy()).unsqueeze(0), "sample_rate": rate}
-        return io.NodeOutput(result, ui={"flashFinish": [info]})
+        return io.NodeOutput(result, ui={"flashFinish": [copy.deepcopy(info)]})

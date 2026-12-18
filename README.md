@@ -2,7 +2,7 @@
 
 # ACE Music Flash Dial
 
-Make songs and instrumentals in ComfyUI with one [ACE Music V1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash) checkpoint. Start with a style, edit the arrangement on a timeline, then compare takes. The 24 categories include 335 music styles and 8 podcast presets, with extra depth in Japanese music and rock.
+Make songs and instrumentals in ComfyUI with one [ACE Music V1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash) checkpoint. Start with a style, edit the arrangement on a timeline, then compare takes. The 24 categories include 337 music styles and 8 podcast presets, with extra depth in Japanese music and rock.
 
 ![English interface with lyrics, Flash Dial, Finish and an MP3 saver](docs/overview-en.png)
 
@@ -21,13 +21,17 @@ Composing and manually editing lyrics require no separate LLM. **Finish** uses S
 
 ## Make your first MP3
 
-Drag an installed JSON file from `example_workflows` onto the canvas. All three examples save V0 MP3.
+Drag an installed JSON file from `example_workflows` onto the canvas. All five examples save V0 MP3.
 
 | Workflow | What to do |
 | --- | --- |
 | [Flash Dial](example_workflows/ACE%20Music%20Flash%20Dial.json) | Select your checkpoint. Pick a category and style, set Max duration to 36 seconds and run. Clear Lyrics for an instrumental. |
 | [Lyrics + Dial](example_workflows/ACE%20Music%20Lyrics%20and%20Flash%20Dial.json) | Edit lyrics in the left node. The Lyrics selector on Dial shows the active source. Check Results after generation. |
 | [Lyrics + Dial + Finish](example_workflows/ACE%20Music%20Finish.json) | Compare A Original and B Finished with volume matching. Use Finish only to adjust the same take. |
+| [Rap Metal A](example_workflows/Rap%20Metal%20A%20-%20Female%20Pickup.json) | Female vocal with a growl on the line before the chorus. |
+| [Rap Metal C](example_workflows/Rap%20Metal%20C%20-%20Male%20Hook.json) | Male vocal with a growl on the first word, followed by a clean melodic hook. |
+
+[Compare the two 36-second clips](https://ukr8b3g-cmyk.github.io/ComfyUI-ACE-Music-Flash-Dial/?view=new&lang=en). The workflows use a 45-second limit with a fixed caption and plan. For your own lyrics, match Rap Metal A or C in **Punk and Metal** with the same **Arrangement** preset in Timeline.
 
 To build a graph manually, add **audio → ACE Music → ACE Music Flash Dial** and connect AUDIO to a preview or save node. Lyrics and Finish are optional. Use the language selector next to the checkpoint to change the interface. **Vocals** sets the language of the singing.
 
@@ -48,7 +52,7 @@ Duration is an upper limit. The model may change section lengths, omit lyrics or
 
 ## 日本語
 
-ACE Music Flash Dial は、[ACE Music V1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash) のチェックポイント1個で歌ものやインストを作れるComfyUIのカスタムノードです。24カテゴリーに音楽335スタイルとポッドキャスト8種類を収録。日本の音楽とロックを手厚くし、電子音楽、ジャズ、劇伴、ゲーム音楽などにも対応します。
+ACE Music Flash Dial は、[ACE Music V1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash) のチェックポイント1個で歌ものやインストを作れるComfyUIのカスタムノードです。24カテゴリーに音楽337スタイルとポッドキャスト8種類を収録。日本の音楽とロックを手厚くし、電子音楽、ジャズ、劇伴、ゲーム音楽などにも対応します。
 
 [▶ ブラウザーで作例を聴く](https://ukr8b3g-cmyk.github.io/ComfyUI-ACE-Music-Flash-Dial/?lang=ja) · [詳細ガイド](docs/guide-ja.md) · [English](#ace-music-flash-dial)
 
@@ -69,13 +73,17 @@ ACE Music Flash Dial は、[ACE Music V1 Flash](https://github.com/ACE-Music/ACE
 
 ### 最初の一曲
 
-インストール先の `example_workflows` からJSONをキャンバスへドラッグします。3つともMP3のV0で保存します。
+インストール先の `example_workflows` からJSONをキャンバスへドラッグします。5つともMP3のV0で保存します。
 
 | ワークフロー | 操作 |
 | --- | --- |
 | [Flash Dial](example_workflows/ACE%20Music%20Flash%20Dial.json) | モデルとスタイルを選び、上限秒数を36秒にして実行。インストはLyricsを空にします。 |
 | [Lyrics ＋ Dial](example_workflows/ACE%20Music%20Lyrics%20and%20Flash%20Dial.json) | 左のノードで歌詞を編集します。中央のLyricsで採用元を確認し、実行後は「生成結果」で使われた内容を確認します。 |
 | [Lyrics ＋ Dial ＋ Finish](example_workflows/ACE%20Music%20Finish.json) | 音量を揃えて「A 原音」と「B 補正後」を聴き比べます。「仕上げだけ再実行」で同じ演奏のまま調整できます。 |
+| [Rap Metal A](example_workflows/Rap%20Metal%20A%20-%20Female%20Pickup.json) | 女性ボーカル。サビ直前の1行だけをデスボイスに指定します。 |
+| [Rap Metal C](example_workflows/Rap%20Metal%20C%20-%20Male%20Hook.json) | 男性ボーカル。サビの最初の一語から伸びやかな歌声へ切り替えます。 |
+
+[「遠回りしよう」の2曲を聴き比べる](https://ukr8b3g-cmyk.github.io/ComfyUI-ACE-Music-Flash-Dial/?view=new&lang=ja)。試聴は36秒の抜粋です。作例は上限45秒で、CaptionとPlanを固定しています。自分の歌詞で試すときは「パンク・メタル」のスタイルと、タイムラインの「構成プリセット」で同じ A または C を選びます。
 
 手動で組むときは **audio → ACE Music → ACE Music Flash Dial** を追加し、AUDIOを再生または保存ノードにつなぎます。LyricsとFinishは必要に応じて追加してください。画面の言語はモデル右側、歌う言語は「歌唱言語」で変更します。
 

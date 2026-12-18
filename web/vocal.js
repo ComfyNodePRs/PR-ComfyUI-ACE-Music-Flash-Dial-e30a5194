@@ -72,7 +72,7 @@ Object.assign(fields,{
 })
 for(const f of Object.values(fields))if(typeof f[1]==="string")f[1]=f[1].split(";")
 const entry=(k,d)=>fields[k][1][Number(d[k])-1]?.split("|")
-export function describeVoice(d={},original=""){
+export function describeVoice(d={},original="",styleId=""){
     const word=k=>entry(k,d)?.[1]
     const traits=["range","timbre","tone","phrasing","vibrato","chorus","position"].map(word).filter(Boolean)
     const custom=traits.length||word("role")||word("style")
@@ -83,7 +83,8 @@ export function describeVoice(d={},original=""){
     const parts=[style,...traits].filter(Boolean)
     const lead=custom?(word("role")||"Vocals")+(parts.length?": "+parts.join(", "):"")+".":original
     const direction=d.role==="3"?duet(d):directions[d.role]
-    return [direction&&!parts.length?"":lead,direction,word("singing")&&"Vocal energy: "+word("singing")+".",word("band")&&"Instrumental energy: "+word("band")+".",d.extra?.trim()].filter(Boolean).join(" ")
+    const transition=custom&&["heavy.rap_metal_growl","heavy.rap_metal_hook"].includes(styleId)?original:""
+    return [direction&&!parts.length?"":lead,direction,transition,word("singing")&&"Vocal energy: "+word("singing")+".",word("band")&&"Instrumental energy: "+word("band")+".",d.extra?.trim()].filter(Boolean).join(" ")
 }
 export function vocalUI({$,T,opts,named,element,openDialog,P,D,current,apply,previewLyrics}){
     const tr=s=>T(...s.split("|"))
@@ -172,7 +173,7 @@ export function vocalUI({$,T,opts,named,element,openDialog,P,D,current,apply,pre
             review.hidden=!draft.role
             for(const k in switches)switches[k].checked=!!draft[k]
             renderLyrics()
-            output.textContent=describeVoice(draft,original)||T("声の指定なし","No vocal direction")
+            output.textContent=describeVoice(draft,original,c.style)||T("声の指定なし","No vocal direction")
             status.textContent=""
         }
         function show(){

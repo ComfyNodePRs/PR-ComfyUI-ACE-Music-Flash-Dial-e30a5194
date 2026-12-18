@@ -63,7 +63,7 @@ export function drawSong(state,c,presets,scope,seed){
  const patch={seed:String(seed),random:"fixed"}
  if(!c.locked){
   Object.assign(patch,{style:chosen.id,base:chosen.caption+" "+flavor,genreVocal:chosen.vocal||"",
-    vocal:describeVoice(c.singer,chosen.vocal||""),delivery:"song",fromPreset:false})
+    vocal:describeVoice(c.singer,chosen.vocal||"",chosen.id),delivery:"song",fromPreset:false})
  }
  const timingLocked=c.planFixed||c.abcFixed
  if(!timingLocked&&!c.holdBpm&&chosen.bpm>0){
