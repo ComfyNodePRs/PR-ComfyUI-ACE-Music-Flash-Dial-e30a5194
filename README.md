@@ -34,7 +34,7 @@ Drag a JSON file from the node’s `example_workflows` folder onto the canvas. C
 | [Rap Metal A](example_workflows/Rap%20Metal%20A%20-%20Female%20Pickup.json) | Female vocal with a growl on the line before the chorus. |
 | [Rap Metal C](example_workflows/Rap%20Metal%20C%20-%20Male%20Hook.json) | Male vocal with a growl on the first word of the chorus, followed by clean singing. |
 
-[Compare Rap Metal A and C](https://ukr8b3g-cmyk.github.io/ComfyUI-ACE-Music-Flash-Dial/?lang=en&view=all&q=Take%20the%20Long%20Way). The 36-second clips are excerpts. Both workflows use a 45-second limit, 112 BPM, a fixed seed (`367120`), a fixed Caption and Plan, and ABC off. Voice changes and timing can vary between generations.
+[Compare Rap Metal A and C](https://ukr8b3g-cmyk.github.io/ComfyUI-ACE-Music-Flash-Dial/?lang=en&view=all&q=Take%20the%20Long%20Way%20%C2%B7%20Rap%20Metal). The 36-second clips are excerpts. Both workflows use a 45-second limit, 112 BPM, a fixed seed (`367120`), a fixed Caption and Plan, and ABC off. Voice changes and timing can vary between generations.
 
 For your own lyrics, start with **Lyrics + Dial**. Choose **Punk and Metal → Rap Metal A or C**, mark the hook with `[Chorus]`, then load the matching preset in **Timeline → Arrangement**. Check the line or word in **Pre-Chorus** before applying. [How the split works](docs/guide-en.md#arrangement-presets)
 
@@ -91,7 +91,7 @@ ACE Music Flash Dial は、[ACE Music V1 Flash](https://github.com/ACE-Music/ACE
 | [Rap Metal A](example_workflows/Rap%20Metal%20A%20-%20Female%20Pickup.json) | 女性ボーカル。サビ直前の1行だけをデスボイスに指定します。 |
 | [Rap Metal C](example_workflows/Rap%20Metal%20C%20-%20Male%20Hook.json) | 男性ボーカル。サビの最初の一語だけにデスボイスを指定し、続きは伸びやかに歌わせます。 |
 
-[「遠回りしよう」のA・Cを聴き比べる](https://ukr8b3g-cmyk.github.io/ComfyUI-ACE-Music-Flash-Dial/?lang=ja&view=all&q=Take%20the%20Long%20Way)。試聴は36秒の抜粋です。どちらの作例も上限45秒、112 BPM、Seed `367120`、CaptionとPlanは固定、ABCはOFFです。歌声の切り替わりやタイミングには生成ごとに差が出る場合があります。
+[「遠回りしよう」のA・Cを聴き比べる](https://ukr8b3g-cmyk.github.io/ComfyUI-ACE-Music-Flash-Dial/?lang=ja&view=all&q=%E9%81%A0%E5%9B%9E%E3%82%8A%E3%81%97%E3%82%88%E3%81%86)。試聴は36秒の抜粋です。どちらの作例も上限45秒、112 BPM、Seed `367120`、CaptionとPlanは固定、ABCはOFFです。歌声の切り替わりやタイミングには生成ごとに差が出る場合があります。
 
 自分の歌詞で試すなら、**Lyrics ＋ Dial** を開き、「パンク・メタル」でラップメタル A または C を選びます。歌詞のサビに `[Chorus]` を付け、「タイムライン → 構成プリセット」で同じ記号の構成を呼び出します。**Pre-Chorus** に入った一行または一語を確認して反映します。[歌詞の分け方と調整方法](docs/guide-ja.md#arrangement-presets)
 
