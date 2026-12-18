@@ -77,6 +77,10 @@ input[type=checkbox]{accent-color:var(--mint);width:16px;height:16px}
 #dot{display:inline-block;width:10px;height:10px;border-radius:3px}
 .edit .flex{gap:5px}
 #text{width:100%;height:108px;resize:vertical;font-size:15px;line-height:1.55;margin-top:7px}
+:host(.expanded){display:flex;flex-direction:column;min-height:100%}
+:host(.expanded) .focus{flex:1}
+:host(.expanded) .focus>div:last-child{display:flex;flex-direction:column}
+:host(.expanded) #text{flex:1 0 108px;min-height:108px}
 footer{border-top:1px solid var(--edge);padding:7px 0;position:sticky;bottom:-15px;z-index:6;background:#262931}
 #msg{margin:9px 0;font-size:12px;min-height:18px;color:#c3cddd}
 #auto,button.active{background:#203e36;border-color:#3a665b;color:var(--mint)}
@@ -148,8 +152,39 @@ export function timeline({D,P,T,drawNow=false,catalog=[],openDialog,openScore,ta
     <button id="fitLyrics" hidden></button><small class="grow">${T("小節数と区切りは目安です。","Section timings are estimates.")}</small>
     <button id="cancel">${T("キャンセル","Cancel")}</button><button class="primary" id="apply"></button></footer>`
     const layout=document.createElement("style")
-    layout.textContent="#modal{width:min(984px,96vw);max-height:96vh}#panel{max-height:calc(96vh - 64px)}"
+    layout.textContent=`
+        #modal{width:min(984px,96vw);max-height:96vh}
+        #panel{max-height:calc(96vh - 64px);grid-template-columns:minmax(0,1fr)}
+        #title{display:flex;align-items:center;flex:1;gap:8px}
+        #timelineSize{flex:none;width:33px}
+        #modal[open]:has(#panel>section.expanded){
+            width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;
+            margin:0;border-radius:0;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden
+        }
+        #panel:has(>section.expanded){max-height:none;grid-template-rows:minmax(min-content,1fr)}
+    `
     P.append(layout)
+    // openDialog replaces the title and panel together, including when switching to Plan / ABC.
+    const sizeButton=document.createElement("button")
+    sizeButton.id="timelineSize"
+    sizeButton.type="button"
+    sizeButton.className="flat right"
+    D.querySelector("#title").append(sizeButton)
+    function showSize(expanded){
+        const label=expanded?T("元のサイズに戻す","Restore window"):T("最大化","Maximize")
+        sizeButton.title=label
+        sizeButton.setAttribute("aria-label",label)
+        const icon=expanded?"M6 6V3H17V14H14 M3 6H14V17H3Z":"M3 3H17V17H3Z"
+        sizeButton.innerHTML=`<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="${icon}"/></svg>`
+    }
+    showSize(false)
+    let viewCenter=.5
+    sizeButton.onclick=()=>{
+        const scroll=$("scroll")
+        if(scroll.scrollWidth>scroll.clientWidth)viewCenter=(scroll.scrollLeft+scroll.clientWidth/2)/scroll.scrollWidth
+        showSize(host.classList.toggle("expanded"))
+        scroll.scrollLeft=viewCenter*scroll.scrollWidth-scroll.clientWidth/2
+    }
     const name=p=>tagName(p.kind)
     for(const k of Object.keys(sections)){
         const opt=new Option(tagName(k),k);opt.title=T(sections[k][0],k);$("type").add(opt)
@@ -361,6 +396,7 @@ export function timeline({D,P,T,drawNow=false,catalog=[],openDialog,openScore,ta
     function buildLane(){
         const lane=$("lane"),line=$("blocks"),rule=$("rule"),len=sum(s.parts),seconds=len*unit(s)
         const width=Math.max(...s.parts.map(p=>len*(label(p).length>5?84:55)/p.bars))
+        lane.style.width=zoom*100+"%"
         lane.style.minWidth=Math.max(580,s.parts.length*62,Math.min(2400,width))*zoom+"px"
         rule.replaceChildren();line.replaceChildren()
         const ticks=Math.min(8,Math.max(2,Math.round(seconds/15)))

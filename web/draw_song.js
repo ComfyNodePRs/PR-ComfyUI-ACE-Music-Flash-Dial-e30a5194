@@ -46,12 +46,14 @@ export function drawSong(state,c,presets,scope,seed){
  const current=catalog.find(p=>p.id===c.style)
  const anchor=current?.category.id||"pop"
  const singing=!s.muted&&s.parts.some(p=>p.text.replace(/\[[^\]]*\]/g,"").trim())
- const pool=catalog.filter(p=>!singing||!["ambient","score","film","game"].includes(p.category.id))
+ const pool=catalog.filter(p=>!singing||(!p.instrumentalPreferred&&!["ambient","score","film","game"].includes(p.category.id)))
  const categories=scope==="wide"?Object.keys(colors):scope==="near"?near(anchor):[anchor]
- const allowed=categories.filter(k=>pool.some(p=>p.category.id===k))
- const cat=pick(allowed.length?allowed:[anchor])
- const candidates=pool.filter(p=>p.category.id===cat)
- const chosen=(scope==="stay"||c.locked)&&current?current:pick(candidates.length?candidates:catalog.filter(p=>p.category.id===cat))
+ const available=new Set(pool.map(p=>p.category.id))
+ let allowed=categories.filter(k=>available.has(k))
+ // A whole category can be instrumental. Expand the scope without reintroducing excluded styles.
+ if(!allowed.length)allowed=near(anchor).filter(k=>available.has(k))
+ const cat=pick(allowed.length?allowed:[...available])
+ const chosen=(scope==="stay"||c.locked)&&current?current:pick(pool.filter(p=>p.category.id===cat))
  if(!chosen)throw Error("No music presets")
  const k=chosen.category.id
  // Wide may borrow one contrasting colour; never stack two whole arrangements.

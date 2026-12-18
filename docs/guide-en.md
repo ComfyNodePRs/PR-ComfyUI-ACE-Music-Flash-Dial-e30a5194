@@ -65,17 +65,21 @@ Re-render synthesizes the same performance again. For EQ and level changes alone
 
 ## Timeline
 
-Click the colored strip below BPM. Drop tags onto sections to replace them or onto boundaries to insert. Drag the ruler to select a bar range, or Shift-click to select consecutive sections. Right-click to split or merge. Drag a boundary to redistribute bars between neighbors. Ctrl-drag copies a section and Ctrl-wheel zooms. Solo and Interlude hold lyrics until you switch back to a vocal tag. Apply to save your arrangement.
+Click the colored strip below BPM. Click **□** next to **×** to maximize the timeline. Click the same button again to restore its size without losing edits or zoom.
+
+Drop tags onto sections to replace them or onto boundaries to insert. Drag the ruler to select a bar range, or Shift-click to select consecutive sections. Right-click to split or merge. Drag a boundary to redistribute bars between neighbors. Ctrl-drag copies a section and Ctrl-wheel zooms. Solo and Interlude hold lyrics until you switch back to a vocal tag. Apply to save your arrangement.
 
 ### Styles and instrumental leads
 
-The 25 categories include 386 music styles and 8 podcast presets. Use the magnifier beside Style to search for instruments, genres or aliases such as JRPG, K-pop and OST. Separate terms with spaces to narrow the results. Try “African mbira”, “gagaku” or “Bach”.
+The 25 categories include 386 music styles and 8 podcast presets. Use the magnifier beside Style to search for instruments, genres or aliases such as JRPG, K-pop and OST. Separate terms with spaces to narrow the results. Try “African mbira”, “gagaku” or “Bach”. The Japanese search terms “伝統音楽” and “民族音楽” each match 31 traditional styles. Try “民族音楽 ムビラ” to narrow the list.
 
 With automatic Caption, blank or tag-only Lyrics switch the arrangement to an instrumental lead such as tenor sax for Showa Detective Drama or shakuhachi for Japanese Ambient. Restore lyrics to bring back vocal directions, or toggle **Instrumental** without deleting your words. Held, external and independently edited captions keep their own instrumentation. These are musical directions and the resulting sound can vary.
 
 ### Surprise me
 
 Click **⚄ Surprise me** beside **Timeline** to preview a new arrangement with your lyrics intact. The first draw picks a related style and borrows one detail from a compatible genre, such as a jazz piano response in a salsa track. Explore all also allows accents from distant genres. Hover over the draw summary to read the prompt.
+
+With lyrics, automatic style draws skip 47 instrumental presets. To keep one, select it manually and choose **Current style**. If the selected range has no eligible styles, the draw tries related genres first, then all eligible styles. Locking the caption also keeps the current style.
 
 Choose Current style, Same genre, Related genres or Explore all and draw again. The proposal can vary tempo, breaks, vocals and guitar by section. Locked lengths and explicit playing directions take precedence. Apply to keep the settings and a fixed seed. Queuing a track does not draw again. No LLM is required. External Caption and podcast modes disable the draw.
 

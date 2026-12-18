@@ -1,4 +1,4 @@
-[日本語](#japanese) · [▶ 200 samples / 200曲を試聴](https://ukr8b3g-cmyk.github.io/ComfyUI-ACE-Music-Flash-Dial/) · [v1.3.0 ZIP](https://github.com/ukr8b3g-cmyk/ComfyUI-ACE-Music-Flash-Dial/releases/download/v1.3.0/ComfyUI-ACE-Music-Flash-Dial-v1.3.0.zip)
+[日本語](#japanese) · [▶ 200 samples / 200曲を試聴](https://ukr8b3g-cmyk.github.io/ComfyUI-ACE-Music-Flash-Dial/) · [v1.3.1 ZIP](https://github.com/ukr8b3g-cmyk/ComfyUI-ACE-Music-Flash-Dial/releases/download/v1.3.1/ComfyUI-ACE-Music-Flash-Dial-v1.3.1.zip)
 
 # ACE Music Flash Dial
 
@@ -59,9 +59,9 @@ For your own lyrics, start with **Lyrics + Dial**. Choose **Punk and Metal → R
 
 ## Arrange and compare
 
-- Search for **Melodic Noise Rock**, **Techno Kayo** or **JRPG**. The automatic caption suggests a lead instrument when Lyrics is empty or contains only section tags. A manually edited or connected caption takes priority.
-- **Surprise me** draws a style, a contrasting detail and section directions. Review the proposal, roll again or apply it. Try the widest range for less predictable combinations.
-- Open **Timeline**. Drag section boundaries, select a section to change vocals or guitar, and apply the arrangement. Hover over the small colored blocks on the node to read names and bar counts.
+- Search for **Melodic Noise Rock**, **Techno Kayo** or **JRPG**. The Japanese search terms “伝統音楽” and “民族音楽” each match 31 traditional styles. Try “民族音楽 ムビラ” to narrow the list. The automatic caption suggests a lead instrument when Lyrics is empty or contains only section tags. A manually edited or connected caption takes priority.
+- **Surprise me** draws a style, a contrasting detail and section directions. Review the proposal, roll again or apply it. With lyrics, automatic style draws skip 47 instrumental presets. To keep one, select it manually and choose **Current style**.
+- Open **Timeline**. Click **□** next to **×** to maximize the timeline. Click the same button again to restore its size without losing edits or zoom. Drag section boundaries, select a section to change vocals or guitar, and apply the arrangement. Hover over the small colored blocks on the node to read names and bar counts.
 - **History / A-B → Re-render this take** reuses the saved music tokens from a draft. For EQ or level changes on the original audio, use **Finish only**. **Plan / ABC** lets you inspect and reuse the musical plan and score.
 
 ![Timeline with editable section lengths and lyrics](docs/timeline-en.png)
@@ -135,9 +135,9 @@ ACE Music Flash Dial は、[ACE Music V1 Flash](https://github.com/ACE-Music/ACE
 
 ### 曲調と構成を変える
 
-- 虫眼鏡から「哀愁の轟音ギター」「テクノ歌謡」「和風 尺八」などを検索できます。歌詞が空欄または構成タグのみなら、自動Captionに主旋律を担当する楽器が入ります。手動固定や外部入力のCaptionは保持します。
-- **フルオート** では曲調、別ジャンルのアクセント、区間ごとの演奏を抽選します。内容を見てから再抽選や反映ができます。意外な組み合わせを試すなら「幅広く」を選んでください。
-- **タイムライン** を開き、区間の境界をドラッグして長さを変更します。区間ごとにボーカルやギターを指定できます。ノード上の小さな色付き区間にマウスを合わせると名前と小節数を確認できます。
+- 虫眼鏡から「哀愁の轟音ギター」「テクノ歌謡」「和風 尺八」などを検索できます。「伝統音楽」「民族音楽」では該当する31種類を検索できます。「民族音楽 ムビラ」のように楽器名で絞り込めます。歌詞が空欄または構成タグのみなら、自動Captionに主旋律を担当する楽器が入ります。手動固定や外部入力のCaptionは保持します。
+- **フルオート** では曲調、別ジャンルのアクセント、区間ごとの演奏を抽選します。内容を見てから再抽選や反映ができます。歌詞があるときは、インスト向けの47種類を自動抽選から外します。使いたい場合は手動で選び、抽選範囲を「今のスタイル」にします。
+- **タイムライン** を開きます。右上の **×** の左にある **□** でタイムラインを最大化できます。もう一度押すと、編集内容とズーム倍率を保ったまま元のサイズに戻ります。区間の境界をドラッグして長さを変更します。区間ごとにボーカルやギターを指定できます。ノード上の小さな色付き区間にマウスを合わせると名前と小節数を確認できます。
 - **履歴・比較 → この曲を仕上げる** では、下書きで保存した音楽トークンを使って再合成します。原音の音質や音量だけを調整する場合は **仕上げだけ再実行** を使います。**Plan / ABC** では楽曲プランと楽譜を確認・再利用できます。
 
 ![楽曲構成の変更と歌詞の割り当て](docs/timeline-ja.png)
