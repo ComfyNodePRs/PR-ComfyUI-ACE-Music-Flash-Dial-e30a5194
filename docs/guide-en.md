@@ -12,7 +12,7 @@ Open the [ACE Music Finish workflow](../example_workflows/ACE%20Music%20Finish.j
 2. Standard analyzes spectral balance and adjusts dynamics. Light uses fixed EQ. Both adjust gain with a −1.2 dBTP estimated peak ceiling before file encoding. Strength 0% bypasses all processing.
 3. Switch between **A Original** and **B Finished** during playback. **Match volume** attenuates the louder preview only.
 4. **Finish only** uses the previous original with the current settings and keeps the seed. Normal runs can recompose. **Also save** runs directly connected native audio savers with local widget settings. The checkbox clears on completion.
-5. Use **History → Open in Finish** to revisit a take. Temporary originals and previews take about 46 MB per unique two-minute 48 kHz stereo signal. Reload the original after restarting or clearing temporary storage. Connect a second saver directly to the Dial for permanent originals.
+5. Use **History / A-B → Open in Finish** to revisit a take. Temporary originals and previews take about 46 MB per unique two-minute 48 kHz stereo signal. Reload the original after restarting or clearing temporary storage. Connect a second saver directly to the Dial for permanent originals.
 
 ## Write on the left and arrange on the right
 
@@ -56,7 +56,7 @@ Changing the adapter or strength produces a new composition. Re-rendering a take
 ## Finish a draft with the same performance
 
 1. At the bottom left of Flash Dial, change **Standard 15** to **Draft 8** and queue normally. This reduces only the synthesis steps.
-2. Audition takes in **History**. With recording on (default), this browser saves the complete music tokens for each successful take.
+2. Audition takes in **History / A-B**. With recording on (default), this browser saves the complete music tokens for each successful take.
 3. Select **Re-render this take**. **Re-render 15** restores the original seed, plan, score, lyrics and tokens. Queue normally to record another take alongside the draft.
 
 Adjust Steps in Music & AI settings. Selecting Standard or Draft, or changing the lyrics, style or seed, clears replay. Restored lyrics use This node and preserve external wiring. A changed external Caption stops replay. For older entries without verification data, restore settings and generate once first.
@@ -95,7 +95,13 @@ Directions follow the caption and automatic Plan settings. External captions and
 
 ### Arrangement presets
 
-Open Timeline, select one of 13 built-ins or a saved arrangement, then click Load. Fit target scales unlocked sections to the target (90 seconds for Anime opening). Keep bars preserves lengths and derives duration from the current tempo and meter. Loading changes the draft. Review line assignments and apply or undo.
+Open Timeline, select one of 15 built-ins or a saved arrangement, then click Load. Fit target scales unlocked sections to the target (90 seconds for Anime opening). Keep bars preserves lengths and derives duration from the current tempo and meter. Loading changes the draft. Review line assignments and apply or undo.
+
+**Rap Metal A and C** use a one-bar Pre-Chorus for the growl. The arrangement sets the vocal cues. Choose the singer separately under **Vocal**.
+
+- Mark the hook with `[Chorus]`. A moves the last line before the hook into Pre-Chorus. C moves only the first word of the hook into that slot. The rest of the hook stays in Chorus.
+- Check the split before applying, especially for Japanese lyrics or a one-word line. Without a hook marker the preset estimates where the chorus begins. The model may vary the timing.
+- The two included Rap Metal examples hold their Caption and Plan. To change styles in one of them, click **Use preset** beside Caption, set **Plan / ABC → Plan → Auto**, then **Apply**. The examples keep ABC off until you change it.
 
 Save & manage writes named presets to `ace-music-flash-forms.json` in ComfyUI user data. By default section order, bars, locks, lyric positions and performance settings are stored. Include lyrics also saves text, held lines and tags. Restore lyrics requires confirmation. Overwrite and delete affect the library immediately.
 
@@ -109,11 +115,11 @@ In the arrangement editor, **ABC bars** defaults to Auto. Long instrumental brea
 
 Fixed scores stay intact unless you select **Include fixed ABC**. Inspect the changes under Results → Score. With history recording on, choose **Restore original ABC** and apply to lock the untrimmed score and clear the fixed-score correction option.
 
-To try an existing guitar track as city pop, first select City Pop and check the current Caption. A held Caption survives style changes. Open **History**, select the original take and choose **Arrange in current style → Apply**. This reuses the lyrics, score, tempo, key, meter and duration, with the current Caption in the fixed Plan. Queue the result normally. Melody retention varies.
+To try an existing guitar track as city pop, first select City Pop and check the current Caption. A held Caption survives style changes. Open **History / A-B**, select the original take and choose **Arrange in current style → Apply**. This reuses the lyrics, score, tempo, key, meter and duration, with the current Caption in the fixed Plan. Queue the result normally. Melody retention varies.
 
 - **Plan / ABC** opens separate Plan (YAML) and ABC (score) tabs. Use **Last result**, import files or edit the text. Editing locks that tab. Fix both to try new lyrics, or keep only ABC and generate a fresh Plan. Fixed Plan duration follows Max seconds. Check tempo, key and meter in the texts. Choose whether to keep the Plan's own Caption or use the current one.
 - **Preview score** queues the unfixed stages using internal Caption and Lyrics. It loads model weights. Closing the dialog leaves the job in the queue. **Apply** commits the draft. The pitch sketch shows up to 128 notes and ignores key signature, timing and voices. Export one tab as YAML or ABC, or both texts together as JSON.
-- **History** records successful runs received by this browser in IndexedDB. Stored data includes settings, text, actual seed, Plan, ABC, music codes and waveform peaks. Toggle **Record ON** to stop recording subsequent takes for this node. ComfyUI's own history and file saving are independent. Search, star, audition, restore individual fields or all settings, or choose a fresh seed. Restoring lyrics selects This node. A wired caption still takes precedence.
+- **History / A-B** records successful runs received by this browser in IndexedDB. Stored data includes settings, text, actual seed, Plan, ABC, music codes and waveform peaks. Toggle **Record ON** to stop recording subsequent takes for this node. ComfyUI's own history and file saving are independent. Search, star, audition, restore individual fields or all settings, or choose a fresh seed. Restoring lyrics selects This node. A wired caption still takes precedence.
 - For playback, connect AUDIO directly to a save or preview node. History references the original file. Moved files and temporary previews may become unavailable. Deleting a take preserves audio files. History is local to the browser and origin. Clearing site data removes it. Save important settings as workflows.
 - **Retake** is experimental. Pick a cut on the waveform or use the playhead, choose **Set cut**, then queue. Opening music codes are retained at 25 frames per second, and a new seed drives continuation. The entire waveform is synthesized again. Use **Song plan → Clear → Apply** to remove the cut.
 - Search supports terms such as KFB, VTuber, EDM and Japanese instrument names. The 337 music styles draw on official example categories and original arrangements. BPM suggestions are editable starting points.
@@ -141,14 +147,24 @@ For Late Night Monologue or Comedy Interview, turn off Instrumental, enter a scr
 - Outputs are AUDIO, seconds from music tokens, the submitted caption and lyrics, plan, abc and the seed as a decimal string. Disabling ABC keeps the Plan output and leaves abc empty.
 - Workflows include text and settings. Review them before sharing. Favorites and language preference stay in browser storage. An optional [prompt skill](https://github.com/ukr8b3g-cmyk/ace-music-flash-prompter) helps with lyrics and section tags. No external LLM is required.
 
+<a id="text-ai"></a>
+
 ## Music & AI settings
 
 Open **Music & AI settings** beside Seed. Switch tabs without losing edits, then choose **Apply settings**. Reset the selected tab or just one text task.
 
 - **Text AI (LLM)** shows the detected GGUF and llama-server, their source and alternatives. Rescan checks files without loading weights. Expand Runtime for context, GPU layers, CPU threads and the independent text seed. Settings are shared by this ComfyUI user through `ace-music-flash-dial-ai.json`.
 - Tune temperature, Top P, Top K, Min P, presence and repeat penalties, and output length separately for Caption, Revision, Lyrics and Tagging. Thinking stays off, with structured JSON and automatic unload. The last successful run shows the seeds, sampling values and system messages until page reload.
-- **Music** contains Plan, ABC, Music and KSampler. These settings travel with the workflow. Executable paths do not.
-- Without LM Studio, use a single-file Qwen3.5 4B GGUF in `ComfyUI/models/LLM`, put llama-server from llama.cpp on PATH and restart ComfyUI. Explicit environment overrides restrict the corresponding list to the specified file. Manual editing and music generation remain available without the text assistant.
+- **Music · Plan / ABC** contains Plan, ABC, Music and KSampler. These settings travel with the workflow. Executable paths do not.
+
+### Set up text generation
+
+Manual editing and music generation remain available without the text assistant. Choose one of these setups.
+
+- **Using LM Studio files** — If you already have a single-file Qwen3.5-4B GGUF in the default LM Studio model folder, open **Text AI (LLM)** and check **Text model (GGUF)** and **Runtime (llama-server)**. Windows can detect the LM Studio CUDA 13 AVX2 runtime. You can leave the LM Studio app closed.
+- **Manual setup** — Place [Qwen3.5-4B-Q4_K_S.gguf](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF) in `ComfyUI/models/LLM/` and add the folder containing [llama-server](https://github.com/ggml-org/llama.cpp/releases) to `PATH`. No vision projector is needed. Restart ComfyUI.
+
+Click **Rescan**. Check both selections, then choose **Apply settings**. If a file is missing, open **Setup and discovery**. For a custom location, set `FLASH_DIAL_GGUF` or `FLASH_DIAL_LLAMA_SERVER` to the absolute file path and restart ComfyUI. Each override limits discovery to that file.
 
 ## AI Caption
 
@@ -163,7 +179,5 @@ Apply & write lyrics opens the song idea field. Follow caption mood and structur
 Open **AI lyrics & edit** beside Lyrics and choose Write lyrics. Enter a scene. Style, vocal language and duration come from the node. Standard requests one draft. Quality tries two different seeds and shows distinct drafts. Keep a phrase reserves one line. Auto puts it in the chorus, or at the end for a punchline or explicit ending. Repeated choruses repeat their line.
 
 For existing lyrics, use Add section tags. Blank lines help mark sections. Existing sections take priority and text is preserved. Compare Before and the editable drafts, then Apply. Check meaning and timing before rendering.
-
-Only AI assistance needs Qwen3.5-4B-Q4_K_S.gguf and llama-server. Put the GGUF in ComfyUI models/LLM or the default LM Studio folder ~/.lmstudio/models/unsloth/Qwen3.5-4B-GGUF. Windows detects the LM Studio CUDA 13 AVX2 runtime. Otherwise put llama-server on PATH. Override either file with an absolute path in FLASH_DIAL_GGUF or FLASH_DIAL_LLAMA_SERVER. Restart ComfyUI after setup. No vision projector or running LM Studio app is required.
 
 Inference runs on loopback. Stop & unload, closing the editor, completion and errors end the private server process. Wait for completion before queueing music. Only applied text is saved to the workflow.

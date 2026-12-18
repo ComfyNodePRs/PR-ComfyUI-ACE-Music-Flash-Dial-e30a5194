@@ -1,8 +1,8 @@
-[日本語](#japanese) · [▶ Listen to samples / 試聴する](https://ukr8b3g-cmyk.github.io/ComfyUI-ACE-Music-Flash-Dial/)
+[日本語](#japanese) · [▶ 102 samples / 102曲を試聴](https://ukr8b3g-cmyk.github.io/ComfyUI-ACE-Music-Flash-Dial/) · [v1.1.0 ZIP](https://github.com/ukr8b3g-cmyk/ComfyUI-ACE-Music-Flash-Dial/releases/download/v1.1.0/ComfyUI-ACE-Music-Flash-Dial-v1.1.0.zip)
 
 # ACE Music Flash Dial
 
-Make songs and instrumentals in ComfyUI with one [ACE Music V1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash) checkpoint. Start with a style, edit the arrangement on a timeline, then compare takes. The 24 categories include 337 music styles and 8 podcast presets, with extra depth in Japanese music and rock.
+Make songs and instrumentals in ComfyUI with one [ACE Music V1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash) checkpoint. Start with a style, edit the arrangement on a timeline, then compare takes. Choose from **337 music styles and 8 podcast presets** across 24 categories, with extra depth in Japanese music and rock. The timeline offers **15 arrangements** you can edit independently of the style.
 
 ![English interface with lyrics, Flash Dial, Finish and an MP3 saver](docs/overview-en.png)
 
@@ -17,30 +17,35 @@ Make songs and instrumentals in ComfyUI with one [ACE Music V1 Flash](https://gi
 2. Put the [ComfyUI all-in-one checkpoint](https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash) in `ComfyUI/models/checkpoints/` or a shared checkpoint folder. Tested on Windows with ComfyUI 0.49.0 and `ace_music_v1_flash_int8_convrot.safetensors`. Native Flash support is required. ACE-Step checkpoints are incompatible.
 3. Restart ComfyUI and refresh the browser. To update a Git installation, run `git pull --ff-only` in the node folder. For a ZIP install, replace the node folder with the new release while ComfyUI is closed.
 
-Composing and manually editing lyrics require no separate LLM. **Finish** uses SciPy and pyloudnorm. If missing, run `python -m pip install scipy pyloudnorm` with ComfyUI’s Python. Optional AI writing uses a local Qwen3.5-4B GGUF and llama-server. See the [setup guide](docs/guide-en.md#local-ai-lyrics).
+### Optional tools
+
+- **Finish** uses SciPy and pyloudnorm. If either is missing, run `python -m pip install scipy pyloudnorm` with ComfyUI’s Python, then restart ComfyUI.
+- **AI Caption and AI lyrics** use a local [Qwen3.5-4B GGUF](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF) and [llama-server](https://github.com/ggml-org/llama.cpp/releases). You can generate music, edit text manually and use the timeline without them. Open **Music & AI settings → Text AI (LLM)** to check both files. [Setup and troubleshooting](docs/guide-en.md#text-ai)
 
 ## Make your first MP3
 
-Drag an installed JSON file from `example_workflows` onto the canvas. All five examples save V0 MP3.
+Drag a JSON file from the node’s `example_workflows` folder onto the canvas. Check the model selector and choose your installed checkpoint. All five workflows save V0 MP3s. [Listen to 51 vocal tracks and 51 instrumentals](https://ukr8b3g-cmyk.github.io/ComfyUI-ACE-Music-Flash-Dial/?lang=en).
 
 | Workflow | What to do |
 | --- | --- |
-| [Flash Dial](example_workflows/ACE%20Music%20Flash%20Dial.json) | Select your checkpoint. Pick a category and style, set Max duration to 36 seconds and run. Clear Lyrics for an instrumental. |
+| [Flash Dial](example_workflows/ACE%20Music%20Flash%20Dial.json) | The empty Lyrics field gives you an instrumental. Choose a style, change **Max duration** from 120 to 36 seconds for a short test, then click **Run**. |
 | [Lyrics + Dial](example_workflows/ACE%20Music%20Lyrics%20and%20Flash%20Dial.json) | Edit lyrics in the left node. The Lyrics selector on Dial shows the active source. Check Results after generation. |
-| [Lyrics + Dial + Finish](example_workflows/ACE%20Music%20Finish.json) | Compare A Original and B Finished with volume matching. Use Finish only to adjust the same take. |
+| [Lyrics + Dial + Finish](example_workflows/ACE%20Music%20Finish.json) | Run once, then compare **A Original** and **B Finished** with **Match volume**. For another pass, use **Finish only** and select **Also save** to write a new file. |
 | [Rap Metal A](example_workflows/Rap%20Metal%20A%20-%20Female%20Pickup.json) | Female vocal with a growl on the line before the chorus. |
-| [Rap Metal C](example_workflows/Rap%20Metal%20C%20-%20Male%20Hook.json) | Male vocal with a growl on the first word, followed by a clean melodic hook. |
+| [Rap Metal C](example_workflows/Rap%20Metal%20C%20-%20Male%20Hook.json) | Male vocal with a growl on the first word of the chorus, followed by clean singing. |
 
-[Compare the two 36-second clips](https://ukr8b3g-cmyk.github.io/ComfyUI-ACE-Music-Flash-Dial/?view=new&lang=en). The workflows use a 45-second limit with a fixed caption and plan. For your own lyrics, match Rap Metal A or C in **Punk and Metal** with the same **Arrangement** preset in Timeline.
+[Compare Rap Metal A and C](https://ukr8b3g-cmyk.github.io/ComfyUI-ACE-Music-Flash-Dial/?lang=en&view=all&q=Take%20the%20Long%20Way). The 36-second clips are excerpts. Both workflows use a 45-second limit, 112 BPM, a fixed seed (`367120`), a fixed Caption and Plan, and ABC off. Voice changes and timing can vary between generations.
 
-To build a graph manually, add **audio → ACE Music → ACE Music Flash Dial** and connect AUDIO to a preview or save node. Lyrics and Finish are optional. Use the language selector next to the checkpoint to change the interface. **Vocals** sets the language of the singing.
+For your own lyrics, start with **Lyrics + Dial**. Choose **Punk and Metal → Rap Metal A or C**, mark the hook with `[Chorus]`, then load the matching preset in **Timeline → Arrangement**. Check the line or word in **Pre-Chorus** before applying. [How the split works](docs/guide-en.md#arrangement-presets)
+
+To build a graph manually, add **audio → ACE Music → ACE Music Flash Dial** and connect AUDIO to a preview or save node. Lyrics and Finish are optional. Use the language selector next to the checkpoint to change the interface. **Vocals** selects the singing language. **Vocal** controls the singer and delivery.
 
 ## Arrange and compare
 
-- Search for **Melodic Noise Rock**, **Techno Kayo** or **JRPG**. The automatic caption suggests a lead instrument when Lyrics is empty or contains only section tags. A manual or connected caption keeps your text.
+- Search for **Melodic Noise Rock**, **Techno Kayo** or **JRPG**. The automatic caption suggests a lead instrument when Lyrics is empty or contains only section tags. A manually edited or connected caption takes priority.
 - **Surprise me** draws a style, a contrasting detail and section directions. Review the proposal, roll again or apply it. Try the widest range for less predictable combinations.
 - Open **Timeline**. Drag section boundaries, select a section to change vocals or guitar, and apply the arrangement. Hover over the small colored blocks on the node to read names and bar counts.
-- **History / A-B** lets you compare takes. Reuse the music tokens to finish a draft. **Plan / ABC** lets you inspect and reuse the musical plan and score.
+- **History / A-B → Re-render this take** reuses the saved music tokens from a draft. For EQ or level changes on the original audio, use **Finish only**. **Plan / ABC** lets you inspect and reuse the musical plan and score.
 
 ![Timeline with editable section lengths and lyrics](docs/timeline-en.png)
 
@@ -52,7 +57,7 @@ Duration is an upper limit. The model may change section lengths, omit lyrics or
 
 ## 日本語
 
-ACE Music Flash Dial は、[ACE Music V1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash) のチェックポイント1個で歌ものやインストを作れるComfyUIのカスタムノードです。24カテゴリーに音楽337スタイルとポッドキャスト8種類を収録。日本の音楽とロックを手厚くし、電子音楽、ジャズ、劇伴、ゲーム音楽などにも対応します。
+ACE Music Flash Dial は、[ACE Music V1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash) のチェックポイント1個で歌ものやインストを作れるComfyUIのカスタムノードです。日本の音楽とロックを中心に、電子音楽、ジャズ、劇伴、ゲーム音楽など、24カテゴリーに **音楽337スタイルとポッドキャスト8種類** を収録しています。タイムラインでは **15種類の構成プリセット** から曲の流れを選び、編集できます。
 
 [▶ ブラウザーで作例を聴く](https://ukr8b3g-cmyk.github.io/ComfyUI-ACE-Music-Flash-Dial/?lang=ja) · [詳細ガイド](docs/guide-ja.md) · [English](#ace-music-flash-dial)
 
@@ -69,30 +74,35 @@ ACE Music Flash Dial は、[ACE Music V1 Flash](https://github.com/ACE-Music/ACE
 2. [ComfyUI用一体型モデル](https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash) を `ComfyUI/models/checkpoints/` または共有チェックポイントフォルダーに配置します。Windows、ComfyUI 0.49.0、`ace_music_v1_flash_int8_convrot.safetensors` で動作を確認しました。Flash標準ノードに対応したComfyUIが必要です。ACE-Step用モデルは使えません。
 3. ComfyUIを再起動し、ブラウザーを再読み込みします。更新はノードのフォルダーで `git pull --ff-only` を実行します。ZIP版はComfyUIを閉じてからフォルダーを入れ替えます。
 
-通常の作曲・手動での歌詞編集にLLMは不要です。**Finish** に必要なSciPyとpyloudnormがない場合は、ComfyUIのPython環境で `python -m pip install scipy pyloudnorm` を実行してください。AI作詞やAIによる曲調作成を使う場合は、[詳細ガイド](docs/guide-ja.md)に沿ってQwen3.5-4BのGGUFとllama-serverを用意します。
+#### 必要な機能だけ追加する
+
+- **仕上げ（Finish）** にはSciPyとpyloudnormを使います。足りない場合はComfyUIのPython環境で `python -m pip install scipy pyloudnorm` を実行し、ComfyUIを再起動します。
+- **AIで曲調を作る・AI作詞** には [Qwen3.5-4BのGGUF](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF) と [llama-server](https://github.com/ggml-org/llama.cpp/releases) を使います。通常の楽曲生成、手動入力、タイムラインの編集には不要です。「生成・AI設定 → 文章AI（LLM）」で両方の検出状況を確認できます。[導入方法と未検出時の対処](docs/guide-ja.md#text-ai)
 
 ### 最初の一曲
 
-インストール先の `example_workflows` からJSONをキャンバスへドラッグします。5つともMP3のV0で保存します。
+インストール先の `example_workflows` からJSONをキャンバスへドラッグし、モデル欄で導入したチェックポイントを選びます。作例5件はすべてMP3のV0で保存します。[歌もの51曲とインスト51曲を試聴する](https://ukr8b3g-cmyk.github.io/ComfyUI-ACE-Music-Flash-Dial/?lang=ja)
 
 | ワークフロー | 操作 |
 | --- | --- |
-| [Flash Dial](example_workflows/ACE%20Music%20Flash%20Dial.json) | モデルとスタイルを選び、上限秒数を36秒にして実行。インストはLyricsを空にします。 |
+| [Flash Dial](example_workflows/ACE%20Music%20Flash%20Dial.json) | 初期状態は歌詞が空欄でインストになります。スタイルを選び、短く試すなら上限秒数を120秒から36秒に変えて実行します。 |
 | [Lyrics ＋ Dial](example_workflows/ACE%20Music%20Lyrics%20and%20Flash%20Dial.json) | 左のノードで歌詞を編集します。中央のLyricsで採用元を確認し、実行後は「生成結果」で使われた内容を確認します。 |
-| [Lyrics ＋ Dial ＋ Finish](example_workflows/ACE%20Music%20Finish.json) | 音量を揃えて「A 原音」と「B 補正後」を聴き比べます。「仕上げだけ再実行」で同じ演奏のまま調整できます。 |
+| [Lyrics ＋ Dial ＋ Finish](example_workflows/ACE%20Music%20Finish.json) | 一度実行し、「音量を揃える」で「A 原音」と「B 補正後」を聴き比べます。調整後のファイルも残すには「保存も行う」にチェックを入れ、「仕上げだけ再実行」を押します。 |
 | [Rap Metal A](example_workflows/Rap%20Metal%20A%20-%20Female%20Pickup.json) | 女性ボーカル。サビ直前の1行だけをデスボイスに指定します。 |
-| [Rap Metal C](example_workflows/Rap%20Metal%20C%20-%20Male%20Hook.json) | 男性ボーカル。サビの最初の一語から伸びやかな歌声へ切り替えます。 |
+| [Rap Metal C](example_workflows/Rap%20Metal%20C%20-%20Male%20Hook.json) | 男性ボーカル。サビの最初の一語だけにデスボイスを指定し、続きは伸びやかに歌わせます。 |
 
-[「遠回りしよう」の2曲を聴き比べる](https://ukr8b3g-cmyk.github.io/ComfyUI-ACE-Music-Flash-Dial/?view=new&lang=ja)。試聴は36秒の抜粋です。作例は上限45秒で、CaptionとPlanを固定しています。自分の歌詞で試すときは「パンク・メタル」のスタイルと、タイムラインの「構成プリセット」で同じ A または C を選びます。
+[「遠回りしよう」のA・Cを聴き比べる](https://ukr8b3g-cmyk.github.io/ComfyUI-ACE-Music-Flash-Dial/?lang=ja&view=all&q=Take%20the%20Long%20Way)。試聴は36秒の抜粋です。どちらの作例も上限45秒、112 BPM、Seed `367120`、CaptionとPlanは固定、ABCはOFFです。歌声の切り替わりやタイミングには生成ごとに差が出る場合があります。
 
-手動で組むときは **audio → ACE Music → ACE Music Flash Dial** を追加し、AUDIOを再生または保存ノードにつなぎます。LyricsとFinishは必要に応じて追加してください。画面の言語はモデル右側、歌う言語は「歌唱言語」で変更します。
+自分の歌詞で試すなら、**Lyrics ＋ Dial** を開き、「パンク・メタル」でラップメタル A または C を選びます。歌詞のサビに `[Chorus]` を付け、「タイムライン → 構成プリセット」で同じ記号の構成を呼び出します。**Pre-Chorus** に入った一行または一語を確認して反映します。[歌詞の分け方と調整方法](docs/guide-ja.md#arrangement-presets)
+
+手動で組むときは **audio → ACE Music → ACE Music Flash Dial** を追加し、AUDIOを再生または保存ノードにつなぎます。LyricsとFinishは必要に応じて追加してください。画面の言語はモデル右側、歌う言語は「歌唱言語」、歌い手や歌い方は「ボーカル」で変更します。
 
 ### 曲調と構成を変える
 
 - 虫眼鏡から「哀愁の轟音ギター」「テクノ歌謡」「和風 尺八」などを検索できます。歌詞が空欄または構成タグのみなら、自動Captionに主旋律を担当する楽器が入ります。手動固定や外部入力のCaptionは保持します。
 - **フルオート** では曲調、別ジャンルのアクセント、区間ごとの演奏を抽選します。内容を見てから再抽選や反映ができます。意外な組み合わせを試すなら「幅広く」を選んでください。
 - **タイムライン** を開き、区間の境界をドラッグして長さを変更します。区間ごとにボーカルやギターを指定できます。ノード上の小さな色付き区間にマウスを合わせると名前と小節数を確認できます。
-- **履歴・比較** で複数の演奏を聴き比べ、気に入った下書きの音楽トークンを再利用して仕上げられます。**Plan / ABC** では楽曲プランと楽譜を確認・再利用できます。
+- **履歴・比較 → この曲を仕上げる** では、下書きで保存した音楽トークンを使って再合成します。原音の音質や音量だけを調整する場合は **仕上げだけ再実行** を使います。**Plan / ABC** では楽曲プランと楽譜を確認・再利用できます。
 
 ![楽曲構成の変更と歌詞の割り当て](docs/timeline-ja.png)
 
