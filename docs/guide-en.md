@@ -69,7 +69,7 @@ Click the colored strip below BPM. Drop tags onto sections to replace them or on
 
 ### Styles and instrumental leads
 
-The 24 categories include 337 music styles and 8 podcast presets. Use the magnifier beside Style to search for instruments, genres or aliases such as JRPG, K-pop and OST. Separate terms with spaces to narrow the results.
+The 24 categories include 339 music styles and 8 podcast presets. Use the magnifier beside Style to search for instruments, genres or aliases such as JRPG, K-pop and OST. Separate terms with spaces to narrow the results.
 
 With automatic Caption, blank or tag-only Lyrics switch the arrangement to an instrumental lead such as tenor sax for Showa Detective Drama or shakuhachi for Japanese Ambient. Restore lyrics to bring back vocal directions, or toggle **Instrumental** without deleting your words. Held, external and independently edited captions keep their own instrumentation. These are musical directions and the resulting sound can vary.
 
@@ -122,7 +122,7 @@ To try an existing guitar track as city pop, first select City Pop and check the
 - **History / A-B** records successful runs received by this browser in IndexedDB. Stored data includes settings, text, actual seed, Plan, ABC, music codes and waveform peaks. Toggle **Record ON** to stop recording subsequent takes for this node. ComfyUI's own history and file saving are independent. Search, star, audition, restore individual fields or all settings, or choose a fresh seed. Restoring lyrics selects This node. A wired caption still takes precedence.
 - For playback, connect AUDIO directly to a save or preview node. History references the original file. Moved files and temporary previews may become unavailable. Deleting a take preserves audio files. History is local to the browser and origin. Clearing site data removes it. Save important settings as workflows.
 - **Retake** is experimental. Pick a cut on the waveform or use the playhead, choose **Set cut**, then queue. Opening music codes are retained at 25 frames per second, and a new seed drives continuation. The entire waveform is synthesized again. Use **Song plan → Clear → Apply** to remove the cut.
-- Search supports terms such as KFB, VTuber, EDM and Japanese instrument names. The 337 music styles draw on official example categories and original arrangements. BPM suggestions are editable starting points.
+- Search supports terms such as KFB, VTuber, EDM and Japanese instrument names. The 339 music styles draw on official example categories and original arrangements. BPM suggestions are editable starting points.
 
 ## Podcasts
 

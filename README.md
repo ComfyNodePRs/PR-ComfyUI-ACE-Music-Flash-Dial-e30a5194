@@ -1,8 +1,8 @@
-[日本語](#japanese) · [▶ 102 samples / 102曲を試聴](https://ukr8b3g-cmyk.github.io/ComfyUI-ACE-Music-Flash-Dial/) · [v1.1.0 ZIP](https://github.com/ukr8b3g-cmyk/ComfyUI-ACE-Music-Flash-Dial/releases/download/v1.1.0/ComfyUI-ACE-Music-Flash-Dial-v1.1.0.zip)
+[日本語](#japanese) · [▶ 151 samples / 151曲を試聴](https://ukr8b3g-cmyk.github.io/ComfyUI-ACE-Music-Flash-Dial/) · [v1.2.0 ZIP](https://github.com/ukr8b3g-cmyk/ComfyUI-ACE-Music-Flash-Dial/releases/download/v1.2.0/ComfyUI-ACE-Music-Flash-Dial-v1.2.0.zip)
 
 # ACE Music Flash Dial
 
-Make songs and instrumentals in ComfyUI with one [ACE Music V1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash) checkpoint. Start with a style, edit the arrangement on a timeline, then compare takes. Choose from **337 music styles and 8 podcast presets** across 24 categories, with extra depth in Japanese music and rock. The timeline offers **15 arrangements** you can edit independently of the style.
+Make songs and instrumentals in ComfyUI with one [ACE Music V1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash) checkpoint. Start with a style, edit the arrangement on a timeline, then compare takes. Choose from **339 music styles and 8 podcast presets** across 24 categories, with extra depth in Japanese music and rock. The timeline offers **15 arrangements** you can edit independently of the style.
 
 ![English interface with lyrics, Flash Dial, Finish and an MP3 saver](docs/overview-en.png)
 
@@ -24,7 +24,7 @@ Make songs and instrumentals in ComfyUI with one [ACE Music V1 Flash](https://gi
 
 ## Make your first MP3
 
-Drag a JSON file from the node’s `example_workflows` folder onto the canvas. Check the model selector and choose your installed checkpoint. All five workflows save V0 MP3s. [Listen to 51 vocal tracks and 51 instrumentals](https://ukr8b3g-cmyk.github.io/ComfyUI-ACE-Music-Flash-Dial/?lang=en).
+Drag a JSON file from the node’s `example_workflows` folder onto the canvas. Check the model selector and choose your installed checkpoint. All five workflows save V0 MP3s. [Listen to 76 vocal tracks and 75 instrumentals](https://ukr8b3g-cmyk.github.io/ComfyUI-ACE-Music-Flash-Dial/?lang=en).
 
 | Workflow | What to do |
 | --- | --- |
@@ -34,11 +34,22 @@ Drag a JSON file from the node’s `example_workflows` folder onto the canvas. C
 | [Rap Metal A](example_workflows/Rap%20Metal%20A%20-%20Female%20Pickup.json) | Female vocal with a growl on the line before the chorus. |
 | [Rap Metal C](example_workflows/Rap%20Metal%20C%20-%20Male%20Hook.json) | Male vocal with a growl on the first word of the chorus, followed by clean singing. |
 
+To build a graph manually, add **audio → ACE Music → ACE Music Flash Dial** and connect AUDIO to a preview or save node. Lyrics and Finish are optional. Use the language selector next to the checkpoint to change the interface. **Vocals** selects the singing language. **Vocal** controls the singer and delivery.
+
+### City pop
+
+[Listen to all three city pop tracks](https://ukr8b3g-cmyk.github.io/ComfyUI-ACE-Music-Flash-Dial/?lang=en&view=all&q=City%20Pop). In **Lyrics + Dial**, open the magnifier beside **Style** and search for `City Pop`. Leave vocals on Auto and enter lyrics to hear the preset’s singing style.
+
+- **City Pop · Male Harmony** (118 BPM) pairs a high male lead with layered harmonies and two interlocking funk guitars.
+- **City Pop · Female Twilight** (100 BPM) pairs a conversational female vocal with electric piano, strings and alto sax.
+
+Both new samples use a 36-second limit with ABC and LoRA off. The original **City Pop** preset is still available.
+
+### Rap metal
+
 [Compare Rap Metal A and C](https://ukr8b3g-cmyk.github.io/ComfyUI-ACE-Music-Flash-Dial/?lang=en&view=all&q=Take%20the%20Long%20Way%20%C2%B7%20Rap%20Metal). The 36-second clips are excerpts. Both workflows use a 45-second limit, 112 BPM, a fixed seed (`367120`), a fixed Caption and Plan, and ABC off. Voice changes and timing can vary between generations.
 
 For your own lyrics, start with **Lyrics + Dial**. Choose **Punk and Metal → Rap Metal A or C**, mark the hook with `[Chorus]`, then load the matching preset in **Timeline → Arrangement**. Check the line or word in **Pre-Chorus** before applying. [How the split works](docs/guide-en.md#arrangement-presets)
-
-To build a graph manually, add **audio → ACE Music → ACE Music Flash Dial** and connect AUDIO to a preview or save node. Lyrics and Finish are optional. Use the language selector next to the checkpoint to change the interface. **Vocals** selects the singing language. **Vocal** controls the singer and delivery.
 
 ## Arrange and compare
 
@@ -57,7 +68,7 @@ Duration is an upper limit. The model may change section lengths, omit lyrics or
 
 ## 日本語
 
-ACE Music Flash Dial は、[ACE Music V1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash) のチェックポイント1個で歌ものやインストを作れるComfyUIのカスタムノードです。日本の音楽とロックを中心に、電子音楽、ジャズ、劇伴、ゲーム音楽など、24カテゴリーに **音楽337スタイルとポッドキャスト8種類** を収録しています。タイムラインでは **15種類の構成プリセット** から曲の流れを選び、編集できます。
+ACE Music Flash Dial は、[ACE Music V1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash) のチェックポイント1個で歌ものやインストを作れるComfyUIのカスタムノードです。日本の音楽とロックを中心に、電子音楽、ジャズ、劇伴、ゲーム音楽など、24カテゴリーに **音楽339スタイルとポッドキャスト8種類** を収録しています。タイムラインでは **15種類の構成プリセット** から曲の流れを選び、編集できます。
 
 [▶ ブラウザーで作例を聴く](https://ukr8b3g-cmyk.github.io/ComfyUI-ACE-Music-Flash-Dial/?lang=ja) · [詳細ガイド](docs/guide-ja.md) · [English](#ace-music-flash-dial)
 
@@ -81,7 +92,7 @@ ACE Music Flash Dial は、[ACE Music V1 Flash](https://github.com/ACE-Music/ACE
 
 ### 最初の一曲
 
-インストール先の `example_workflows` からJSONをキャンバスへドラッグし、モデル欄で導入したチェックポイントを選びます。作例5件はすべてMP3のV0で保存します。[歌もの51曲とインスト51曲を試聴する](https://ukr8b3g-cmyk.github.io/ComfyUI-ACE-Music-Flash-Dial/?lang=ja)
+インストール先の `example_workflows` からJSONをキャンバスへドラッグし、モデル欄で導入したチェックポイントを選びます。作例5件はすべてMP3のV0で保存します。[歌もの76曲とインスト75曲を試聴する](https://ukr8b3g-cmyk.github.io/ComfyUI-ACE-Music-Flash-Dial/?lang=ja)
 
 | ワークフロー | 操作 |
 | --- | --- |
@@ -91,11 +102,22 @@ ACE Music Flash Dial は、[ACE Music V1 Flash](https://github.com/ACE-Music/ACE
 | [Rap Metal A](example_workflows/Rap%20Metal%20A%20-%20Female%20Pickup.json) | 女性ボーカル。サビ直前の1行だけをデスボイスに指定します。 |
 | [Rap Metal C](example_workflows/Rap%20Metal%20C%20-%20Male%20Hook.json) | 男性ボーカル。サビの最初の一語だけにデスボイスを指定し、続きは伸びやかに歌わせます。 |
 
+手動で組むときは **audio → ACE Music → ACE Music Flash Dial** を追加し、AUDIOを再生または保存ノードにつなぎます。LyricsとFinishは必要に応じて追加してください。画面の言語はモデル右側、歌う言語は「歌唱言語」、歌い手や歌い方は「ボーカル」で変更します。
+
+#### シティポップ
+
+[シティポップ3曲を聴き比べる](https://ukr8b3g-cmyk.github.io/ComfyUI-ACE-Music-Flash-Dial/?lang=ja&view=all&q=シティポップ)。**Lyrics ＋ Dial** を開き、スタイル横の虫眼鏡で「シティポップ」を検索します。左のノードに歌詞を入れ、ボーカルは「おまかせ」にすると、各スタイルの歌い方を試せます。
+
+- **シティポップ・男性多重コーラス**（118 BPM）「夏をほどいて」では、2本のギターの掛け合いに男性の高音とコーラスを重ねました。
+- **シティポップ・女性ミディアム**（100 BPM）「ひとりの金曜日」では、語りかけるような女性の歌声にエレピ、弦、アルトサックスを合わせました。
+
+新しい2曲は上限36秒、ABCとLoRAはオフで生成しました。従来の「シティポップ」もそのまま選べます。
+
+#### ラップメタル
+
 [「遠回りしよう」のA・Cを聴き比べる](https://ukr8b3g-cmyk.github.io/ComfyUI-ACE-Music-Flash-Dial/?lang=ja&view=all&q=%E9%81%A0%E5%9B%9E%E3%82%8A%E3%81%97%E3%82%88%E3%81%86)。試聴は36秒の抜粋です。どちらの作例も上限45秒、112 BPM、Seed `367120`、CaptionとPlanは固定、ABCはOFFです。歌声の切り替わりやタイミングには生成ごとに差が出る場合があります。
 
 自分の歌詞で試すなら、**Lyrics ＋ Dial** を開き、「パンク・メタル」でラップメタル A または C を選びます。歌詞のサビに `[Chorus]` を付け、「タイムライン → 構成プリセット」で同じ記号の構成を呼び出します。**Pre-Chorus** に入った一行または一語を確認して反映します。[歌詞の分け方と調整方法](docs/guide-ja.md#arrangement-presets)
-
-手動で組むときは **audio → ACE Music → ACE Music Flash Dial** を追加し、AUDIOを再生または保存ノードにつなぎます。LyricsとFinishは必要に応じて追加してください。画面の言語はモデル右側、歌う言語は「歌唱言語」、歌い手や歌い方は「ボーカル」で変更します。
 
 ### 曲調と構成を変える
 

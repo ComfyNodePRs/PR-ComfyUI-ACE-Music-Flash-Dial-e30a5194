@@ -44,7 +44,7 @@ FAMILIES = {
 }
 EXCEPTIONS = {
     "Kawaii": "kawaii_future_bass chiptune glitch_pop hyperpop denpa_dance character_talk_pop",
-    "City Pop": "city_pop city_ballad city_funk new_music shibuya_kei west_coast_aor future_funk",
+    "City Pop": "city_pop city_pop_harmony city_pop_twilight city_ballad city_funk new_music shibuya_kei west_coast_aor future_funk",
     "Vintage": "showa_jazz_kayo showa_tv_score vintage_soul showa_idol_pop kayokyoku mood_kayo enka seventies_idol eighties_idol group_sounds",
     "Alternative": "alternative_trip_hop_rock post_grunge dark_rock desert_rock japanese_shoegaze alternative_rock melodic_noise_rock grunge quiet_loud_indie art_noise fuzz_power_pop shoegaze college_rock slacker_rock noise_pop post_rock slowcore",
     "Jazz & Chill": "trip_hop guitar_fusion japanese_jazz_fusion japanese_bossa_nova jazz_hip_hop lo_fi_beats downtempo bossa_nova vaporwave",
