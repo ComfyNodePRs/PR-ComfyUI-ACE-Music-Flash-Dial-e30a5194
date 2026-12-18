@@ -26,6 +26,7 @@ const colors={
  game:["a short looping flute theme","a retro game arpeggio"],
  world:["a modal fiddle answer","an acoustic lute pattern"],
  asia:["a plucked sitar response","a rolling tabla fill"],
+ africa:["an interlocking balafon reply","a short kora ostinato"],
  children:["a toy bell answer","a playful pizzicato pattern"]}
 const families=[
  ["jrock","rock","heavy","pop","net"],["japan","pop","net","jrock","soul"],
@@ -33,7 +34,7 @@ const families=[
  ["electronic","dance","net","hiphop","pop"],["ambient","score","acoustic","electronic"],
  ["guitar","blues","rock","jrock","jazz","soul"],
  ["film","score","game","ambient","japan"],["game","electronic","net","dance"],
- ["world","acoustic","latin","asia"],["asia","japan","pop","net"]]
+ ["world","acoustic","latin","asia","africa"],["asia","japan","pop","net"]]
 const band=["jrock","rock","heavy","acoustic","blues","guitar"]
 const near=k=>[...new Set(families.filter(a=>a.includes(k)).flat())]
 export function drawSong(state,c,presets,scope,seed){
@@ -77,7 +78,7 @@ export function drawSong(state,c,presets,scope,seed){
  const old=s.parts.findIndex(p=>p.drawBreak===p.kind&&!p.lock&&!p.text.trim()&&!p.held&&!p.playing)
  if(!timingLocked&&old>=0&&s.parts.length>1)s.parts.splice(old,1)
  const options=band.includes(k)?["Guitar Solo","Instrumental","Break"]:k==="jazz"?["Piano Solo","Sax Solo"]:
-    ["ambient","score","film","game","world"].includes(k)?["Break","Instrumental"]:["Break","Instrumental","Drop"]
+    ["ambient","score","film","game","world","africa"].includes(k)?["Break","Instrumental"]:["Break","Instrumental","Drop"]
  let inserted=-1
  if(!timingLocked&&s.parts.length>1&&goal(s)>=s.parts.length*3&&!s.parts.some(p=>/Solo|Break|Instrumental|Drop/.test(p.kind))){
   const idx=s.parts.findLastIndex(p=>p.text.trim())

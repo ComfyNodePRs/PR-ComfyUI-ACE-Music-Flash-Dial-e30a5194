@@ -35,7 +35,7 @@ PROFILES = {
 }
 
 FAMILIES = {
-    "blues": "Jazz & Chill", "asia": "Pop", "world": "Acoustic", "guitar": "Rock",
+    "blues": "Jazz & Chill", "asia": "Pop", "world": "Acoustic", "africa": "Acoustic", "guitar": "Rock",
     "film": "Ambient", "game": "Ambient",
     "children": "Acoustic", "acoustic": "Acoustic", "ambient": "Ambient", "dance": "EDM", "electronic": "EDM",
     "heavy": "Heavy", "hiphop": "Hip-Hop", "japan": "J-Pop", "jazz": "Jazz & Chill",
@@ -48,7 +48,7 @@ EXCEPTIONS = {
     "Vintage": "showa_jazz_kayo showa_tv_score vintage_soul showa_idol_pop kayokyoku mood_kayo enka seventies_idol eighties_idol group_sounds",
     "Alternative": "alternative_trip_hop_rock post_grunge dark_rock desert_rock japanese_shoegaze alternative_rock melodic_noise_rock grunge quiet_loud_indie art_noise fuzz_power_pop shoegaze college_rock slacker_rock noise_pop post_rock slowcore",
     "Jazz & Chill": "trip_hop guitar_fusion japanese_jazz_fusion japanese_bossa_nova jazz_hip_hop lo_fi_beats downtempo bossa_nova vaporwave",
-    "Acoustic": "indian_classical fingerstyle_guitar flamenco_guitar classical_guitar folk_new_music japanese_folk_rock acoustic_rock koto_chamber_pop minyo",
+    "Acoustic": "gagaku honkyoku sanshin gamelan kulintang guqin gayageum morin_khuur indian_classical fingerstyle_guitar flamenco_guitar classical_guitar folk_new_music japanese_folk_rock acoustic_rock koto_chamber_pop minyo",
     "Rock": "shamisen_rock dark_vocal_rock live_band_anthem vocal_synth_rock soft_rock pop_rock",
     "Heavy": "japanese_loud_rock jrpg_boss_battle japanese_mixture visual_kei",
     "Hip-Hop": "rap_to_pop reggaeton",

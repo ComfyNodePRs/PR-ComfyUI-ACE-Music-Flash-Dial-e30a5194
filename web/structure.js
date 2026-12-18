@@ -30,7 +30,7 @@ export function profile(c){
     if(/ballad/.test(k))return "ballad"
     if(/anime_opening|anime_ending/.test(k))return "anime"
     if(/hiphop\.|rap_metal|mixture|rap_/.test(k))return "rap"
-    if(/^guitar\.(fingerstyle|classical|flamenco)|^world\.|^asia\.indian_classical/.test(k))return "folk"
+    if(/^guitar\.(fingerstyle|classical|flamenco)|^(world|africa)\.|^asia\.(indian_classical|gagaku|honkyoku|sanshin|gamelan|kulintang|guqin|gayageum|morin_khuur)/.test(k))return "folk"
     if(/^(rock|jrock|heavy|guitar|blues)\.|shamisen_rock/.test(k))return "rock"
     if(/^(electronic|dance)\.|dance_pop|future_bass/.test(k))return "dance"
     if(/^(children|acoustic)\.|enka|minyo|kayokyoku/.test(k))return "folk"
